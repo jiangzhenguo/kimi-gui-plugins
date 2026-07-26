@@ -1,0 +1,39 @@
+<idea-plugin>
+    <id>com.kimigui</id>
+    <name>kimi-gui</name>
+    <vendor>jiangzhenguo</vendor>
+
+    <description><![CDATA[
+        <b>kimi-gui</b> embeds the Kimi Code CLI in a native IDE tool window.<br/>
+        It drives <code>kimi acp</code> over the Agent Client Protocol (ACP) and offers:
+        streaming chat with Markdown rendering, file references (@) and image attachments,
+        tool-call status with inline diffs and one-click revert, interactive permission prompts,
+        session list / new / resume, mode / model / thinking pickers, a prompt optimizer,
+        and management panels for Skills, MCP servers, AGENTS.md rules, and hooks.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.kimigui.settings.KimiSettings"/>
+        <projectService serviceImplementation="com.kimigui.acp.KimiAcpService"/>
+
+        <toolWindow id="kc-gui" secondary="false" anchor="right"
+                    icon="/icons/kimi-toolwindow.svg"
+                    factoryClass="com.kimigui.ui.KimiToolWindowFactory"/>
+
+        <applicationConfigurable parentId="tools"
+                                 instance="com.kimigui.settings.KimiSettingsConfigurable"
+                                 id="com.kimigui.settings"
+                                 displayName="Kimi Code"/>
+    </extensions>
+
+    <actions>
+        <action id="KimiGui.SendSelection"
+                class="com.kimigui.actions.SendSelectionToKimiAction"
+                text="Send to Kimi"
+                description="Send the selected code to the Kimi chat">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
